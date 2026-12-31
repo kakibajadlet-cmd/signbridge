@@ -12,6 +12,6 @@ createApp(config, staticDir).listen(config.port, (error) => {
   }
   console.log(`SignBridge server: http://localhost:${config.port} (model ${config.model})`)
   if (!config.apiKey) {
-    console.warn('SIGNSPEAK_API_KEY is not set. Copy .env.example to .env and add your key to turn on translation.')
+    console.warn('SIGNSPEAK_API_KEY is not set. Add it to a file named .env to turn on translation.')
   }
 })

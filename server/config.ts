@@ -3,7 +3,7 @@ export const OFFICIAL_BASE_URL = 'https://api.sign-speak.com/v1'
 export interface Config {
   apiKey: string
   baseUrl: string
-  /** Model for final translations. gaze kept the meaning of more phrases than glance, see docs/evaluation.md. */
+  /** Model for final translations. gaze kept the meaning of more phrases than glance in `npm run evaluate`. */
   model: string
   /** Faster model for the words that appear while the person is still signing. */
   interimModel: string
