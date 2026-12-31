@@ -29,7 +29,7 @@ You need [Node.js](https://nodejs.org) 22.18 or newer and a Sign-Speak **secret*
 
 ```bash
 npm install
-cp .env.example .env     # then put your key in .env as SIGNSPEAK_API_KEY
+echo SIGNSPEAK_API_KEY=your_key > .env     # your own secret key
 npm run build
 npm start
 ```
@@ -46,7 +46,7 @@ npm run dev          # server on :8787, app with live reload on http://localhost
 
 `npm run build` type-checks the code and writes the app to `dist/`. `npm start` serves the app and the API from one port, set with `PORT`. Browsers allow the camera only over `https` or on `localhost`, so a public deployment needs https.
 
-The `Dockerfile` builds the same thing as a container, and `render.yaml` describes it for Render. Set `SIGNSPEAK_API_KEY` as a secret on the hosting platform, and `TRUST_PROXY=1` if the platform puts one proxy in front of the app.
+The `Dockerfile` builds the same thing as a container. Set `SIGNSPEAK_API_KEY` as a secret on the hosting platform, and `TRUST_PROXY=1` if the platform puts one proxy in front of the app.
 
 ## How Sign-Speak is used
 
@@ -83,9 +83,9 @@ What you see is always the text the API returned. If IRIS 5 recognizes nothing, 
 
 ## How well does it work?
 
-`npm run evaluate` has Sign-Speak's avatars sign 24 everyday phrases and translates the videos back. In the run saved in [docs/evaluation.md](docs/evaluation.md), `iris.5.glance` kept the meaning of 17 phrases and `iris.5.gaze` of 21, on the same videos. That is why SignBridge uses `iris.5.gaze`. The remaining mistakes matter: "I am allergic to peanuts" came back as something else entirely.
+`npm run evaluate` has Sign-Speak's avatars sign 24 everyday phrases and translates the videos back. In our run on 2026-12-31, `iris.5.glance` kept the meaning of 17 phrases and `iris.5.gaze` of 21, on the same videos. That is why SignBridge uses `iris.5.gaze`. The remaining mistakes matter: "I am allergic to peanuts" came back as something else entirely.
 
-That is why SignBridge never speaks a translation on its own by default, and why the signer can have it signed back first. An avatar signs clearly and faces the camera, so this test shows that the pipeline works. It doesn't measure accuracy on real signers. [docs/accuracy.md](docs/accuracy.md) compares the avatar's signs with an ASL dictionary and shows which phrases fail and why.
+That is why SignBridge never speaks a translation on its own by default, and why the signer can have it signed back first. An avatar signs clearly and faces the camera, so this test shows that the pipeline works. It doesn't measure accuracy on real signers. Whether the meaning was kept was judged by an AI assistant.
 
 ## Checks
 
