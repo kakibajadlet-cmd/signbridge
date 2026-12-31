@@ -1,0 +1,13 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+
+node_modules/
+dist/
+test-results/
+# The video belongs on YouTube, not in the repository
+demo/
+*.log
+.DS_Store
+Thumbs.db
