@@ -13,6 +13,8 @@ Built with Sign-Speak's IRIS 5 for The IRIS 5 Hackathon 2026.
 
 ## Try it in one minute
 
+Open **<https://signbridge-pp06.onrender.com>**. After a quiet period the free server needs up to a minute to wake up.
+
 You don't need a camera, and you don't need to know ASL:
 
 1. Press **Use a sample signer**, then **Start recording**. An avatar signs a message. IRIS 5 gets only the video and translates it for real.
