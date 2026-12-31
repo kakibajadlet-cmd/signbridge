@@ -4,11 +4,11 @@
  *
  *   npm run evaluate
  *
- * The result is written to docs/evaluation.md for a person to judge. An avatar signs
+ * The result is written to test-results/evaluation.md for a person to judge. An avatar signs
  * clearly and faces the camera, so expect real recordings to be harder than this.
  */
 import { randomUUID } from 'node:crypto'
-import { writeFile } from 'node:fs/promises'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { loadConfig } from '../server/config.ts'
 import { sameReading } from '../src/lib/compare.ts'
 
@@ -118,8 +118,9 @@ await Promise.all(
 const table = rows
   .map((row) => `| ${row.signed} | ${row.first} | ${sameReading(row.first, row.second) ? 'same' : row.second} | ${row.avatar} |`)
   .join('\n')
+await mkdir(new URL('../test-results/', import.meta.url), { recursive: true })
 await writeFile(
-  new URL('../docs/evaluation.md', import.meta.url),
+  new URL('../test-results/evaluation.md', import.meta.url),
   `# Round-trip check
 
 Sign-Speak's avatar signed each phrase, then two IRIS 5 models translated the same video. SignBridge uses ${config.model}. Run on ${new Date().toISOString().slice(0, 10)}, ${Math.round(seconds)} s of API time.
@@ -131,4 +132,4 @@ An avatar signs clearly and faces the camera, so this shows that the pipeline wo
 ${table}
 `,
 )
-console.log(`\n${Math.round(seconds)} s of API time. Table: docs/evaluation.md`)
+console.log(`\n${Math.round(seconds)} s of API time. Table: test-results/evaluation.md`)
